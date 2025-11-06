@@ -155,13 +155,157 @@
 
 /* Logo positioning */
 
-.logo {
+.logo-top-left {
   position: absolute;
-  top: 20px;
-  right: 20px;
-  width: 80px;
-  height: auto;
+  top: -100px;
+  left: -50px;
+  width: 480px;
+  height: 80px;
   z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+}
+
+.logo-top-left img {
+  max-width: 45%;
+  max-height: 90%;
+  object-fit: contain;
+  border-radius: 0;
+  flex-shrink: 0;
+}
+
+.logo-bottom-left {
+  position: absolute;
+  bottom: 10px;
+  left: 20px;
+  width: 80px;
+  height: 80px;
+  background-color: rgba(255, 255, 255, 0.1);
+  border: 2px dashed rgba(255, 255, 255, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.7);
+  z-index: 100;
+}
+
+.logo-bottom-left::before {
+  content: "LOGO";
+  font-weight: bold;
+}
+
+.qr-code-bottom-right {
+  position: absolute;
+  bottom: -40px;
+  right: 0px;
+  width: 180px;
+  height: 180px;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qr-code-bottom-right img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 0;
+}
+
+/* Event Rate Forecast slide layout (vertical stacking for wide figure) */
+.event-rate-grid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.event-rate-image {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.event-rate-image img {
+  width: 100%;
+  max-width: 900px;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 8px 28px rgba(0,0,0,0.45);
+  margin-bottom: 0.5rem;
+}
+
+.event-rate-figcaption {
+  font-size: 1.2rem;
+  color: rgba(255,255,255,0.78);
+  text-align: center;
+  max-width: 900px;
+}
+
+.event-rate-text {
+  text-align: center;
+  max-width: 800px;
+}
+
+.event-rate-text p {
+  font-size: 1.6rem;
+  color: rgba(255,255,255,0.9);
+  margin: 0;
+}
+
+.sky-localization-grid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.sky-localization-image {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.sky-localization-image img {
+  width: 100%;
+  max-width: 650px;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 8px 28px rgba(0,0,0,0.45);
+  margin-bottom: 0.5rem;
+}
+
+.sky-localization-figcaption {
+  font-size: 1.2rem;
+  color: rgba(255,255,255,0.78);
+  text-align: center;
+  max-width: 900px;
+}
+
+.sky-localization-text {
+  text-align: center;
+  max-width: 800px;
+}
+
+.sky-localization-text p {
+  font-size: 1.4rem;
+  color: rgba(255,255,255,0.9);
+  margin: 0 0 1rem 0;
+  line-height: 1.4;
+}
+
+.sky-localization-text p:last-child {
+  margin-bottom: 0;
 }
 
 /* Custom slide numbers */
@@ -173,3 +317,1164 @@
   border-radius: 4px;
   font-weight: bold;
 }
+
+/* --- Styles for the 'Why This Matters Now' slide --- */
+.why-now {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.why-now .why-now-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  max-width: 900px;
+}
+
+.why-now .spacetime-graphic {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.spacetime-svg {
+  width: 420px;
+  max-width: 85vw;
+  height: auto;
+  display: block;
+}
+
+/* Subtle pulse on the whole SVG (scale 1.0 -> 1.05) */
+.spacetime-svg {
+  transform-origin: 50% 50%;
+  animation: pulse-scale 3s ease-in-out infinite alternate;
+}
+
+@keyframes pulse-scale {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.05);
+  }
+}
+
+/* Fragment fade-in specific to this slide */
+.why-now ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.why-now li.fragment {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 520ms cubic-bezier(.2,.9,.2,1), transform 420ms cubic-bezier(.2,.9,.2,1);
+  font-size: 1.05em;
+  margin: 0.5rem 0;
+}
+
+.why-now li.fragment.visible,
+.why-now li.fragment.current-fragment {
+  opacity: 1;
+  transform: none;
+}
+
+/* Slightly dim other UI when this slide is active for focus */
+
+
+/* accessibility: ensure focus state visible for fragments */
+.why-now li.fragment:focus {
+  outline: 2px dashed var(--main-color);
+  outline-offset: 4px;
+}
+
+/* --- Animated inspiral + ripple emitters (handled by anime.js) --- */
+
+/* Black holes styling */
+.bh {
+  will-change: transform;
+}
+
+.bh-merged {
+  will-change: opacity, transform;
+}
+
+/* Fragment fade-right animation used for agenda slides */
+.fragment.fade-right {
+  opacity: 0;
+  transform: translateX(24px);
+  transition: opacity 420ms cubic-bezier(.2,.9,.2,1), transform 420ms cubic-bezier(.2,.9,.2,1);
+}
+.fragment.fade-right.visible,
+.fragment.fade-right.current-fragment {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Agenda list styling */
+.agenda-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-width: 760px;
+}
+.agenda-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.8rem;
+  margin: 0.6rem 0;
+  color: var(--text-color);
+}
+.agenda-list li {
+  justify-content: space-between;
+}
+.agenda-list .icon {
+  width: 1.2em;
+  height: 1.2em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.9;
+  color: var(--main-color);
+}
+
+/* Glow applied to entire list at the end */
+.agenda-list.glow li {
+  text-shadow: 0 0 12px rgba(33,150,243,0.9);
+  transition: text-shadow 360ms ease, transform 360ms ease;
+}
+.agenda-list.glow li svg {
+  filter: drop-shadow(0 0 8px rgba(33,150,243,0.7));
+}
+
+/* Row of icons used on 'The Big Cosmic Puzzles' slide */
+.icon-row {
+  display: flex;
+  gap: 1.2rem;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 0.8rem;
+}
+.icon-svg {
+  width: 56px;
+  height: 56px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.03);
+  transform: scale(0);
+  transform-origin: center;
+  transition: transform 360ms cubic-bezier(.2,.9,.2,1), box-shadow 360ms ease;
+}
+.icon-svg.pop-in {
+  transform: scale(1);
+  box-shadow: 0 6px 18px rgba(33,150,243,0.14);
+}
+
+/* Cosmology slide layout (two-column responsive) */
+.cosmology-grid {
+  display: grid;
+  /* Stack vertically: place explanatory text above the figure so the
+     image can take most of the slide area below it. This gives the figure
+     more vertical space while keeping the text readable. */
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  /* Center everything horizontally so the text and image are aligned to the center */
+  justify-items: center;
+  align-items: start;
+  /* Allow a wider max so the image can grow on large displays */
+  max-width: 1800px;
+  margin: 0 auto;
+}
+.cosmology-text p {
+  margin: 0 0 0.6rem 0;
+  font-size: 1.4rem; /* make text complementary */
+  color: rgba(255,255,255,0.9);
+  line-height: 1.35;
+}
+.cosmology-text {
+  justify-self: center;
+  text-align: center;
+  max-width: 920px;
+  margin: 0 auto 0.6rem auto;
+}
+.cosmic-image-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  /* full width so the image can expand and stay centered by the grid */
+  width: 80%;
+}
+.cosmic-image {
+  width: 100%;
+  /* allow the image to grow very large (nearly full viewport width) while
+     still capping on extremely wide screens */
+  max-width: min(1600px, 98vw);
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 18px 64px rgba(0,0,0,0.55);
+  transform-origin: center;
+  /* subtle scale to make the image feel more prominent when the slide is shown */
+  transition: transform 360ms cubic-bezier(.2,.9,.2,1), box-shadow 360ms ease;
+  /* small gap below the image to visually separate it from the caption */
+  margin-bottom: 0.25rem;
+}
+
+@media (max-width: 900px) {
+  .cosmology-grid {
+    grid-template-columns: 1fr;
+    padding: 0 1rem;
+  }
+  .cosmic-image {
+    /* keep it large but leave breathing room on small screens */
+    max-width: 95%;
+    margin-top: 0.8rem;
+  }
+}
+
+/* When the Cosmology slide is active we slightly enlarge the image for emphasis */
+.reveal .slides section .cosmology-grid:has(.cosmic-image-wrapper) .cosmic-image {
+  transform: scale(1.01);
+  box-shadow: 0 28px 84px rgba(0,0,0,0.6);
+}
+
+/* --- Hubble expansion two-column demo --- */
+.hubble-grid {
+  display: grid;
+  grid-template-columns: 1fr 480px; /* left: text, right: animation */
+  gap: 1.5rem;
+  align-items: start;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.hubble-text p { margin: 0 0 0.6rem 0; }
+.hubble-text .math { font-size: 1.05rem; }
+.hubble-text .muted { color: rgba(255,255,255,0.85); font-size: 0.95rem; }
+
+.expansion-demo {
+  width: 100%;
+  height: 360px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.04));
+  border-radius: 8px;
+  box-shadow: 0 8px 28px rgba(0,0,0,0.45);
+  overflow: hidden;
+}
+
+/* SVG inside the demo scales responsively */
+.expansion-demo svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+@media (max-width: 920px) {
+  .hubble-grid { grid-template-columns: 1fr; }
+  .expansion-demo { height: 300px; }
+}
+
+/* Caption for cosmology image (centered under the figure) */
+.cosmic-figcaption {
+  font-size: 1rem;
+  color: rgba(255,255,255,0.78);
+  text-align: center;
+  margin-top: -1rem;
+  /* keep caption width constrained so long captions wrap nicely */
+  max-width: 920px;
+  justify-self: center; /* ensure grid centers it */
+}
+
+/* Hubble Tension slide layout (two-column responsive) */
+.hubble-tension-grid {
+  display: grid;
+  grid-template-columns: 1fr 480px; /* left: text, right: image */
+  gap: 1.5rem;
+  align-items: start;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.hubble-tension-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.hubble-tension-text ul {
+  margin: 0 0 1rem 0;
+  padding-left: 1.2rem;
+}
+
+.hubble-tension-text li {
+  margin-bottom: 0.8rem;
+  font-size: 1.5rem;
+  line-height: 1.4;
+}
+
+.hubble-tension-image {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.hubble-tension-image img {
+  width: 100%;
+  max-width: 480px;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 8px 28px rgba(0,0,0,0.45);
+  margin-bottom: 0.5rem;
+}
+
+.hubble-tension-figcaption {
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.78);
+  text-align: center;
+  max-width: 480px;
+}
+
+@media (max-width: 920px) {
+  .hubble-tension-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  
+  .hubble-tension-text {
+    order: 2; /* image first on mobile */
+  }
+  
+  .hubble-tension-image {
+    order: 1;
+  }
+  
+  .hubble-tension-image img {
+    max-width: 100%;
+  }
+}
+
+/* GW Info slide layout (two-column responsive) */
+.gw-info-grid {
+  display: grid;
+  grid-template-columns: 1fr 480px; /* left: text, right: image */
+  gap: 1.5rem;
+  align-items: start;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.gw-info-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.gw-info-text ul {
+  margin: 0 0 1rem 0;
+  padding-left: 1.2rem;
+}
+
+.gw-info-text li {
+  margin-bottom: 0.8rem;
+  font-size: 1.5rem;
+  line-height: 1.4;
+}
+
+.gw-info-image {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.gw-info-image img {
+  width: 100%;
+  max-width: 480px;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 8px 28px rgba(0,0,0,0.45);
+  margin-bottom: 0.5rem;
+}
+
+.gw-info-figcaption {
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.78);
+  text-align: center;
+  max-width: 480px;
+}
+
+@media (max-width: 920px) {
+  .gw-info-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  
+  .gw-info-text {
+    order: 2; /* image first on mobile */
+  }
+  
+  .gw-info-image {
+    order: 1;
+  }
+  
+  .gw-info-image img {
+    max-width: 100%;
+  }
+}
+
+/* Spectral Siren slide layout (two-column responsive) */
+.spectral-siren-grid {
+  display: grid;
+  grid-template-columns: 1fr 600px; /* left: text, right: image */
+  gap: 1.5rem;
+  align-items: start;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.spectral-siren-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.spectral-siren-text ul {
+  margin: 0 0 1rem 0;
+  padding-left: 0rem;
+}
+
+.spectral-siren-text li {
+  margin-bottom: 0.8rem;
+  font-size: 1.8rem;
+  line-height: 1.4;
+}
+
+.spectral-siren-image {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.spectral-siren-image img {
+  width: 150%;
+  max-width: 600px;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 8px 28px rgba(0,0,0,0.45);
+  margin-bottom: 0.5rem;
+}
+
+.spectral-siren-figcaption {
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.78);
+  text-align: center;
+  max-width: 480px;
+}
+
+@media (max-width: 920px) {
+  .spectral-siren-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  
+  .spectral-siren-text {
+    order: 2; /* image first on mobile */
+  }
+  
+  .spectral-siren-image {
+    order: 1;
+  }
+  
+  .spectral-siren-image img {
+    max-width: 100%;
+  }
+}
+
+/* Dark Siren slide layout (two-column responsive) */
+.dark-siren-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* two equal columns */
+  gap: 1.5rem;
+  align-items: start;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.dark-siren-image {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.dark-siren-image img {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 8px 28px rgba(0,0,0,0.45);
+  margin-bottom: 0.5rem;
+}
+
+.dark-siren-figcaption {
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.78);
+  text-align: center;
+  max-width: 100%;
+}
+
+@media (max-width: 920px) {
+  .dark-siren-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+
+/* GW170817 slide layout (two-column responsive) */
+.gw170817-grid {
+  display: grid;
+  grid-template-columns: 1fr 480px; /* left: text, right: image */
+  gap: 1.5rem;
+  align-items: start;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.gw170817-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.gw170817-text p {
+  margin-bottom: 1rem;
+  font-size: 1.3rem;
+  line-height: 1.4;
+  color: rgba(255,255,255,0.9);
+}
+
+.h0-measurement {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+  background-color: rgba(33,150,243,0.1);
+  border-radius: 8px;
+  border: 1px solid rgba(33,150,243,0.3);
+}
+
+.measurement-label {
+  font-size: 1.2rem;
+  color: #2196f3;
+  margin-bottom: 0.5rem;
+  font-weight: bold;
+}
+
+.measurement-value {
+  font-size: 1.8rem;
+  color: #fff;
+  margin: 0;
+  font-weight: bold;
+}
+
+.gw170817-image {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.gw170817-image img {
+  width: 100%;
+  max-width: 480px;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 8px 28px rgba(0,0,0,0.45);
+  margin-bottom: 0.5rem;
+}
+
+.gw170817-figcaption {
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.78);
+  text-align: center;
+  max-width: 480px;
+}
+
+@media (max-width: 920px) {
+  .gw170817-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  
+  .gw170817-text {
+    order: 2; /* image first on mobile */
+  }
+  
+  .gw170817-image {
+    order: 1;
+  }
+  
+  .gw170817-image img {
+    max-width: 100%;
+  }
+}
+
+/* GW170814 slide layout (two-column responsive) */
+.gw170814-grid {
+  display: grid;
+  grid-template-columns: 1fr 480px; /* left: text, right: image */
+  gap: 1.5rem;
+  align-items: start;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.gw170814-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.gw170814-text p {
+  margin-bottom: 1rem;
+  font-size: 1.3rem;
+  line-height: 1.4;
+  color: rgba(255,255,255,0.9);
+}
+
+.gw170814-text .note-text {
+  font-size: 1.1rem;
+  color: rgba(255,255,255,0.7);
+  font-style: italic;
+  margin-top: 0.5rem;
+}
+
+.h0-measurement {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+  background-color: rgba(33,150,243,0.1);
+  border-radius: 8px;
+  border: 1px solid rgba(33,150,243,0.3);
+}
+
+.measurement-label {
+  font-size: 1.2rem;
+  color: #2196f3;
+  margin-bottom: 0.5rem;
+  font-weight: bold;
+}
+
+.measurement-value {
+  font-size: 1.8rem;
+  color: #fff;
+  margin: 0;
+  font-weight: bold;
+}
+
+.gw170814-image {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.gw170814-image img {
+  width: 100%;
+  max-width: 480px;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 8px 28px rgba(0,0,0,0.45);
+  margin-bottom: 0.5rem;
+}
+
+.gw170814-figcaption {
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.78);
+  text-align: center;
+  max-width: 480px;
+}
+
+@media (max-width: 920px) {
+  .gw170814-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  
+  .gw170814-text {
+    order: 2; /* image first on mobile */
+  }
+  
+  .gw170814-image {
+    order: 1;
+  }
+  
+  .gw170814-image img {
+    max-width: 100%;
+  }
+}
+
+/* GWTC-1 slide layout (two-column responsive) */
+.gwtc1-grid {
+  display: grid;
+  grid-template-columns: 1fr 480px; /* left: text, right: image */
+  gap: 1.5rem;
+  align-items: start;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.gwtc1-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.gwtc1-text p {
+  margin-bottom: 1rem;
+  font-size: 1.3rem;
+  line-height: 1.4;
+  color: rgba(255,255,255,0.9);
+}
+
+.gwtc1-text .note-text {
+  font-size: 1.1rem;
+  color: rgba(255,255,255,0.7);
+  font-style: italic;
+  margin-top: 0.5rem;
+}
+
+.h0-measurement {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+  background-color: rgba(33,150,243,0.1);
+  border-radius: 8px;
+  border: 1px solid rgba(33,150,243,0.3);
+}
+
+.measurement-label {
+  font-size: 1.2rem;
+  color: #2196f3;
+  margin-bottom: 0.5rem;
+  font-weight: bold;
+}
+
+.measurement-value {
+  font-size: 1.8rem;
+  color: #fff;
+  margin: 0;
+  font-weight: bold;
+}
+
+.gwtc1-image {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.gwtc1-image img {
+  width: 100%;
+  max-width: 480px;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 8px 28px rgba(0,0,0,0.45);
+  margin-bottom: 0.5rem;
+}
+
+.gwtc1-figcaption {
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.78);
+  text-align: center;
+  max-width: 480px;
+}
+
+@media (max-width: 920px) {
+  .gwtc1-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  
+  .gwtc1-text {
+    order: 2; /* image first on mobile */
+  }
+  
+  .gwtc1-image {
+    order: 1;
+  }
+  
+  .gwtc1-image img {
+    max-width: 100%;
+  }
+}
+
+/* GWTC-3 slide layout (two-column responsive) */
+.gwtc3-grid {
+  display: grid;
+  grid-template-columns: 1fr 480px; /* left: text, right: image */
+  gap: 1.5rem;
+  align-items: start;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.gwtc3-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.gwtc3-text p {
+  margin-bottom: 0rem;
+  font-size: 1.3rem;
+  line-height: 1.4;
+  color: rgba(255,255,255,0.9);
+}
+
+.gwtc3-text .note-text {
+  font-size: 1.1rem;
+  color: rgba(255,255,255,0.7);
+  font-style: italic;
+  margin-top: 0.5rem;
+}
+
+.h0-measurements {
+  margin-top: 0.5rem;
+}
+
+.h0-measurements .h0-measurement {
+  margin-bottom: 0.75rem;
+}
+
+.h0-measurements .h0-measurement:last-child {
+  margin-bottom: 0;
+}
+
+.h0-measurement {
+  padding: 1rem;
+  background-color: rgba(33,150,243,0.1);
+  border-radius: 8px;
+  border: 1px solid rgba(33,150,243,0.3);
+}
+
+.measurement-label {
+  font-size: 1.2rem;
+  color: #2196f3;
+  margin-bottom: 0.5rem;
+  font-weight: bold;
+}
+
+.measurement-value {
+  font-size: 1.8rem;
+  color: #fff;
+  margin: 0;
+  font-weight: bold;
+}
+
+.measurement-value-90 {
+  font-size: 1.4rem;
+  color: rgba(255,255,255,0.8);
+  margin: 0.5rem 0 0 0;
+  font-weight: normal;
+}
+
+.gwtc3-image {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.gwtc3-image img {
+  width: 100%;
+  max-width: 480px;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 8px 28px rgba(0,0,0,0.45);
+  margin-bottom: 0.5rem;
+}
+
+.gwtc3-figcaption {
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.78);
+  text-align: center;
+  max-width: 480px;
+}
+
+@media (max-width: 920px) {
+  .gwtc3-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  
+  .gwtc3-text {
+    order: 2; /* image first on mobile */
+  }
+  
+  .gwtc3-image {
+    order: 1;
+  }
+  
+  .gwtc3-image img {
+    max-width: 100%;
+  }
+}
+
+/* GWTC-4.0 slide layout (two-column responsive) */
+.gwtc4-grid {
+  display: grid;
+  grid-template-columns: 1fr 480px; /* left: text, right: image */
+  gap: 1.5rem;
+  align-items: start;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.gwtc4-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.gwtc4-text p {
+  margin-bottom: 1rem;
+  font-size: 1.3rem;
+  line-height: 1.4;
+  color: rgba(255,255,255,0.9);
+}
+
+.gwtc4-text .note-text {
+  font-size: 1.1rem;
+  color: rgba(255,255,255,0.7);
+  font-style: italic;
+  margin-top: 0.5rem;
+}
+
+.gwtc4-image {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.gwtc4-image img {
+  width: 100%;
+  max-width: 480px;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 8px 28px rgba(0,0,0,0.45);
+  margin-bottom: 0.5rem;
+}
+
+.gwtc4-figcaption {
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.78);
+  text-align: center;
+  max-width: 480px;
+}
+
+@media (max-width: 920px) {
+  .gwtc4-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  
+  .gwtc4-text {
+    order: 2; /* image first on mobile */
+  }
+  
+  .gwtc4-image {
+    order: 1;
+  }
+  
+  .gwtc4-image img {
+    max-width: 100%;
+  }
+}
+
+/* 10-Year Summary slide layout (two-column responsive) */
+.ten-year-summary-grid {
+  display: grid;
+  grid-template-columns: 1fr 600px; /* left: text, right: image */
+  gap: 1.5rem;
+  align-items: start;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.ten-year-summary-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.ten-year-summary-text p {
+  margin-bottom: 1rem;
+  font-size: 1.3rem;
+  line-height: 1.4;
+  color: rgba(255,255,255,0.9);
+}
+
+.ten-year-summary-text ul {
+  margin-bottom: 1rem;
+  font-size: 1.2rem;
+  color: rgba(255,255,255,0.9);
+}
+
+.ten-year-summary-text ul li {
+  margin-bottom: 0.5rem;
+}
+
+.ten-year-summary-text .note-text {
+  font-size: 1.1rem;
+  color: rgba(255,255,255,0.7);
+  font-style: italic;
+  margin-top: 0.5rem;
+}
+
+.ten-year-summary-image {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.ten-year-summary-image img {
+  width: 140%;
+  max-width: 600px;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 8px 28px rgba(0,0,0,0.45);
+  margin-bottom: 0.5rem;
+}
+
+.ten-year-summary-figcaption {
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.78);
+  text-align: center;
+  max-width: 480px;
+}
+
+@media (max-width: 920px) {
+  .ten-year-summary-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  
+  .ten-year-summary-text {
+    order: 2; /* image first on mobile */
+  }
+  
+  .ten-year-summary-image {
+    order: 1;
+  }
+  
+  .ten-year-summary-image img {
+    max-width: 100%;
+  }
+}
+
+/* Next-Generation Detectors slide layout (vertical stacking for wide figure) */
+.next-gen-grid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.next-gen-text {
+  text-align: center;
+  max-width: 800px;
+}
+
+.next-gen-text p {
+  margin-bottom: 0rem;
+  font-size: 1.3rem;
+  line-height: 1.4;
+  color: rgba(255,255,255,0.9);
+}
+
+.next-gen-text ul {
+  margin-bottom: 0rem;
+  font-size: 1.2rem;
+  color: rgba(255,255,255,0.9);
+  text-align: left;
+  display: inline-block;
+}
+
+.next-gen-text ul li {
+  margin-bottom: 0rem;
+}
+
+.next-gen-text .note-text {
+  font-size: 1.1rem;
+  color: rgba(255,255,255,0.7);
+  font-style: italic;
+  margin-top: 0rem;
+}
+
+.next-gen-image {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.next-gen-image img {
+  width: 100%;
+  max-width: 760px;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 8px 28px rgba(0,0,0,0.45);
+  margin-bottom: 0.5rem;
+}
+
+.next-gen-figcaption {
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.78);
+  text-align: center;
+  max-width: 900px;
+}
+
+/* Next-Generation Times slide layout (vertical stacking for wide figure) */
+.next-gen-times-grid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.next-gen-times-image {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.next-gen-times-image img {
+  width: 100%;
+  max-width: 500px;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 8px 28px rgba(0,0,0,0.45);
+  margin-bottom: 0.5rem;
+}
+
+.next-gen-times-figcaption {
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.78);
+  text-align: center;
+  max-width: 900px;
+}
+
+
