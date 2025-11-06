@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
     <link rel="dns-prefetch" href="//cdn.jsdelivr.net" />
 
-    <title>Presentation Template</title>
+    <title>From Ripples to Revelations: A Decade of LVK's Cosmological Discoveries</title>
     <meta
       name="description"
       content="A modern presentation built with reveal.js"
@@ -55,13 +55,21 @@
     <div class="reveal">
       <div class="slides">
         <!-- Title Slide -->
-        <section
-          data-background-gradient="linear-gradient(to bottom, #283048, #859398)"
-        >
-          <h1>Presentation Template</h1>
-          <h3>Built with reveal.js</h3>
+        <section>
+          <!-- Placeholder elements for title slide only -->
+          <div class="logo-top-left">
+            <img src="images/leuven_gravity_institute.png"/>
+            <img src="images/stadius_b_bg.png"/>
+          </div>
+          <div class="qr-code-bottom-right">
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=https://isaac-cf-wong.github.io/20251106-talk-lvk-cosmology/" alt="QR Code for presentation"/>
+          </div>
+
+          <h2>From Ripples to Revelations: A Decade of LVK's Cosmological Discoveries</h2>
+          <h4>Gravitational Waves After 10 Years</h4>
           <p>
-            <small>Created by <span>Your Name</span></small>
+            <small><span>Isaac C. F. Wong</span></small><br/>
+            <small><span>2025-11-06</span></small>
           </p>
           <aside class="notes">
             Welcome to your presentation template. This is the title slide. You
@@ -69,170 +77,556 @@
           </aside>
         </section>
 
-        <!-- About Section -->
+        
         <section>
-          <h2>About This Template</h2>
-          <ul>
-            <li class="fragment">🎯 Modern and responsive design</li>
-            <li class="fragment">📱 Works on desktop, tablet, and mobile</li>
-            <li class="fragment">🎨 Multiple themes available</li>
-            <li class="fragment">📝 Markdown support</li>
-            <li class="fragment">🖼️ Rich media support</li>
-          </ul>
-          <aside class="notes">
-            This slide demonstrates fragment animations. Each bullet point will
-            appear one by one when you advance.
-          </aside>
+          <!-- Why This Matters Now -->
+          <section class="why-now" data-transition="slide">
+            <h3>Why This Matters Now</h3>
+
+            <div class="why-now-content">
+              <!-- Central spacetime graphic (SVG) -->
+              <div class="spacetime-graphic">
+                <svg
+                  id="gw-animation"
+                  class="spacetime-svg"
+                  viewBox="0 0 400 240"
+                  xmlns="http://www.w3.org/2000/svg"
+                  preserveAspectRatio="xMidYMid meet"
+                >
+                  <!-- Radial ripples emitted during inspiral -->
+                  <g id="ripples" transform="translate(200,120)">
+                    <circle id="ripple-1" cx="0" cy="0" r="5" fill="none" stroke="#7fd3ff" stroke-width="1.5" opacity="0" />
+                    <circle id="ripple-2" cx="0" cy="0" r="5" fill="none" stroke="#5bc0de" stroke-width="1.5" opacity="0" />
+                    <circle id="ripple-3" cx="0" cy="0" r="5" fill="none" stroke="#46b8da" stroke-width="1.5" opacity="0" />
+                    <circle id="ripple-4" cx="0" cy="0" r="5" fill="none" stroke="#31708f" stroke-width="1.5" opacity="0" />
+                  </g>
+
+                  <!-- Black holes -->
+                  <g id="bh-system" transform="translate(200,120)">
+                    <!-- BH 1 -->
+                    <g id="bh-1" transform="translate(60, 0)">
+                      <circle cx="0" cy="0" r="6" fill="#000000" />
+                      <circle cx="0" cy="0" r="6" fill="none" stroke="#ffffff" stroke-width="1.5" />
+                    </g>
+                    <!-- BH 2 -->
+                    <g id="bh-2" transform="translate(-60, 0)">
+                      <circle cx="0" cy="0" r="6" fill="#000000" />
+                      <circle cx="0" cy="0" r="6" fill="none" stroke="#ffffff" stroke-width="1.5" />
+                    </g>
+                    <!-- Merged BH (appears at merger) -->
+                    <g id="bh-merged" transform="translate(0, 0) scale(1)" opacity="0">
+                      <circle cx="0" cy="0" r="10" fill="#000000" />
+                      <circle cx="0" cy="0" r="10" fill="none" stroke="#ffff00" stroke-width="2" />
+                      <circle cx="0" cy="0" r="10" fill="none" stroke="#ffff00" stroke-width="1.5" opacity="0.5" />
+                    </g>
+                  </g>
+                </svg>
+              </div>
+
+              <!-- Bulleted list with fragments (fade-in sequence) -->
+              <ul>
+                <li>Resolving Expansion Mysteries</li>
+                <li>Independent Measurement of Hubble Constant $H_{0}$</li>
+              </ul>
+            </div>
+
+            <aside class="notes">
+              <ul>
+                <li>State the slide goal: why GW cosmology matters now.</li>
+                <li>Emphasize independent measurement of $H_0$ using standard sirens.</li>
+                <li>Mention rapid growth in event rates and improved analysis methods.</li>
+                <li>Signpost: upcoming results (decade summary, O4a updates, next-gen forecasts).</li>
+                <li>Keep audience engaged: practical implications for cosmology and detectors.</li>
+              </ul>
+            </aside>
+          </section>
+
+          <!-- Agenda: Key Questions Driving LVK Cosmology -->
+          <section>
+            <h2>Talk Outline</h2>
+
+            <ul class="agenda-list">
+              <li><span class="icon" aria-hidden="true">❓</span> Key Questions Driving LVK Cosmology</li>
+              <li><span class="icon" aria-hidden="true">🔬</span> High-Level Analysis Methods</li>
+              <li><span class="icon" aria-hidden="true">📜</span> Decade of Major Results</li>
+              <li><span class="icon" aria-hidden="true">🔔</span> Recent O4a Updates &amp; 10-Year Summary</li>
+              <li><span class="icon" aria-hidden="true">➡️</span> Future Horizons</li>
+            </ul>
+              <aside class="notes">
+                <ul>
+                  <li>Open with a one-sentence framing: why these questions matter now.</li>
+                  <li>Briefly preview structure: methods → decade of results → O4a updates → future.</li>
+                  <li>Signpost to specific slides (GW170817, GWTC-4, Next-Gen) for details.</li>
+                  <li>Keep pacing tight: 1-2 minutes for this outline slide.</li>
+                </ul>
+              </aside>
+          </section>
         </section>
 
-        <!-- Features Section -->
+        <!-- Key Scientific Questions -->
         <section>
+          <!-- Transition Slide -->
           <section>
-            <h2>Features</h2>
-            <p>Explore the capabilities of this template</p>
-            <p><small>↓ Navigate down to see more</small></p>
+            <h2>Key Questions Driving LVK Cosmology</h2>
+          </section>
+          <!-- The Big Cosmic Puzzles -->
+          <section data-transition="slide" class="big-puzzles">
+            <h3>The Big Cosmic Puzzles</h3>
+
+            <ul class="agenda-list big-puzzles-list">
+              <li>What Key Questions Guide Us?</li>
+              <li data-icon="icon-h0">
+                <span>Hubble Tension: Expansion Rate Mismatch</span>
+                <span id="icon-h0" class="icon-svg" title="Hubble constant" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.4" opacity="0.9"/>
+                    <path d="M12 12 L16 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                    <path d="M7 17 L12 12" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity="0.9"/>
+                  </svg>
+                </span>
+              </li>
+
+              <li data-icon="icon-de">
+                <span>Dark Energy: Acceleration Secrets</span>
+                <span id="icon-de" class="icon-svg" title="Dark Energy" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M4 14c3-3 6-5 11-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M14 4 L20 4 L20 10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </li>
+
+              <li data-icon="icon-merger">
+                <span>Merger Populations: Tracing History</span>
+                <span id="icon-merger" class="icon-svg" title="Merger populations" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <circle cx="8" cy="12" r="2" fill="currentColor" />
+                    <circle cx="16" cy="12" r="2" fill="currentColor" />
+                    <path d="M10 12 L14 12" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity="0.9"/>
+                  </svg>
+                </span>
+              </li>
+            </ul>
           </section>
 
+          <!-- Cosmology -->
           <section>
-            <h3>Code Highlighting</h3>
-            <pre><code data-trim data-noescape>
-function createPresentation() {
-    const slides = [
-        'Introduction',
-        'Content',
-        'Conclusion'
-    ];
+            <h3>Cosmology</h3>
 
-    return slides.map(slide => ({
-        title: slide,
-        content: 'Amazing content here!'
-    }));
-}
-                    </code></pre>
-          </section>
-
-          <section>
-            <h3>Math Support</h3>
-            <p>You can include mathematical equations:</p>
-            <p>$$E = mc^2$$</p>
-            <p>$$\sum_{i=0}^n i^2 = \frac{(n^2+n)(2n+1)}{6}$$</p>
-          </section>
-
-          <section>
-            <h3>Media Support</h3>
-            <div
-              style="
-                display: flex;
-                justify-content: space-around;
-                align-items: center;
-              "
-            >
-              <div>
-                <h4>Images</h4>
-                <img
-                  src="images/sample-image.jpg"
-                  alt="Sample"
-                  style="
-                    width: 200px;
-                    height: 150px;
-                    object-fit: cover;
-                    border-radius: 8px;
-                  "
-                />
+            <div class="cosmology-grid">
+              <div class="cosmology-text">
+                <p><strong>Studies Universe's Origin, Evolution &amp; Fate</strong></p>
+                <p>Core Model: <strong>&Lambda;CDM</strong> (GR + Dark Components)</p>
               </div>
-              <div>
-                <h4>Videos</h4>
-                <video
-                  width="200"
-                  height="150"
-                  controls
-                  style="border-radius: 8px"
-                >
-                  <source src="videos/sample-video.mp4" type="video/mp4" />
-                  Your browser does not support the video tag.
-                </video>
+
+              <div class="cosmic-image-wrapper">
+                <img src="images/cosmic_history.png" alt="Cosmic history illustration" class="cosmic-image" />
+              </div>
+              <figcaption class="cosmic-figcaption">Credit: <a href="https://science.nasa.gov/universe/overview/">NASA</a></figcaption>
+            </div>
+          </section>
+
+          <!-- Hubble Constant Basics -->
+          <section id="hubble-basics">
+            <h3>Hubble Constant Basics</h3>
+
+            <div class="hubble-grid">
+              <div class="hubble-text">
+                <p>Basic relation for luminosity distance in an expanding Universe:</p>
+                <p class="math">$$
+                  D_{L} = \frac{c(1 + z)}{H_{0}}\int_{0}^{z}\frac{\mathrm{d}z'}{E(z')}
+                $$</p>
+                <p class="muted">where $E(z)=H(z)/H_{0}$ is the dimensionless expansion rate of the Universe.</p>
+              </div>
+
+              <div class="expansion-demo" id="expansion-demo" aria-hidden="true">
+                <!-- SVG grid will be generated here by js/expansion-animation.js -->
+              </div>
+            </div>
+          </section>
+
+          <!-- Hubble Tension -->
+          <section>
+            <h3>Hubble Tension</h3>
+
+            <div class="hubble-tension-grid">
+              <div class="hubble-tension-text">
+                <ul>
+                  <li>Discrepancy in $H_{0}$ from Early vs. Late Universe Probes</li>
+                  <li>Early Universe: CMB (Planck) → $H_{0} \approx 67.4$ km/s/Mpc</li>
+                  <li>Late Universe: SNe Ia + Cepheids → $H_{0} \approx 73.2$ km/s/Mpc</li>
+                  <li>Significance: $~5\sigma$ Tension Suggesting New Physics?</li>
+                </ul>
+              </div>
+
+              <div class="hubble-tension-image">
+                <img src="images/hubble_tension.png" alt="Hubble tension illustration showing discrepancy between early and late universe measurements"/>
+                <figcaption class="hubble-tension-figcaption">Credit: <a href="https://arxiv.org/abs/2105.05208">Perivolaropoulos, Skara 2022</a></figcaption>
               </div>
             </div>
           </section>
         </section>
 
-        <!-- Markdown Example -->
-        <section data-markdown>
-          <textarea data-template>
-                    ## Markdown Support
+        <!-- Gravitational waves -->
+        <section>
+          <!-- Transition Slide -->
+          <section>
+            <h2>High-Level Analysis Methods</h2>
+          </section>
+          <!-- Principles of using gravitational waves to measure Hubble constant -->
+          <section>
+            <h3>Gravitational Waves as Standard Sirens</h3>
 
-                    You can write slides in **Markdown**!
+            <div id="standard-sirens-demo" style="width: 100%; height: 450px; margin: 0 auto;"></div>
+            
+            <p style="font-size: 1.2rem; color: rgba(255,255,255,0.7); margin-top: 0.8rem; text-align: center;">
+              <strong>Key idea:</strong> Combine GW-measured distance with EM-measured redshift to extract $H_0$ independently
+            </p>
+          </section>
 
-                    - Simple and clean syntax
-                    - Easy to maintain
-                    - Version control friendly
+          <!-- Gravitational Wave Information -->
+          <section>
+            <h3>Gravitational Wave Information</h3>
 
-                    > "Simplicity is the ultimate sophistication." - Leonardo da Vinci
+            <div class="gw-info-grid">
+              <div class="gw-info-text">
+                <ul>
+                  <li>GW signals provide luminosity distance $D_{L}$ directly from waveform amplitude</li>
+                  <li>Redshift $z$ is not directly measured; masses appear redshifted: $m_{\text{obs}} = m_{\text{source}} (1 + z)$</li>
+                  <li>EM counterpart, population models, or host galaxy needed to obtain redshift $z$</li>
+                </ul>
+              </div>
 
-                    ### Code blocks work too:
-                    ```javascript
-                    const awesome = true;
-                    console.log('This template is', awesome ? 'amazing!' : 'okay');
-                    ```
-                </textarea
-          >
+              <div class="gw-info-image">
+                <img src="images/redshifted_mass.png" alt="Illustration of redshifted mass in gravitational wave observations" />
+                <figcaption class="gw-info-figcaption">Credit: <a href="https://arxiv.org/abs/2009.07626">Chen 2020</a></figcaption>
+              </div>
+            </div>
+          </section>
+
+          <!-- Spectral Siren-->
+          <section>
+            <h3>Spectral Siren</h3>
+
+            <div class="spectral-siren-grid">
+              <div class="spectral-siren-text">
+                <ul>
+                  <li>Make assumptions in the source-frame mass distribution to break mass-redshift degeneracy</li>
+                  <li>Powerful for BBH mergers without EM counterparts</li>
+                </ul>
+              </div>
+
+              <div class="spectral-siren-image">
+                <img src="images/spectral_siren.png" alt="Illustration of spectral sirens concept" />
+                <figcaption class="spectral-siren-figcaption">Credit: <a href="https://arxiv.org/abs/2202.08240">Ezquiaga & Holz 2022</a></figcaption>
+              </div>
+            </div>
+          </section>
+
+          <!-- Dark Siren -->
+          <section>
+            <h3>Dark Siren</h3>
+
+            <div class="dark-siren-grid">
+              <div class="dark-siren-image">
+                <img src="images/skymap_GW170817_wgalaxies.png"/>
+                <figcaption class="dark-siren-figcaption">Credit: <a href="https://arxiv.org/abs/1807.05667">Fishbach et al. 2019</a></figcaption>
+              </div>
+
+              <div class="dark-siren-image">
+                <img src="images/GW190814_galaxies_in_skymap.jpeg"/>
+                <figcaption class="dark-siren-figcaption">Credit: <a href="https://dcc.ligo.org/LIGO-P2000227/public">LIGO-Virgo 2020</a></figcaption>
+              </div>
+            </div>
+            <medium>Additional Information from Galaxy Surveys</medium>
+          </section>
+        </section>
+      
+        <section>
+          <section>
+            <h2>Decade of Major Results</h2>
+          </section>
+
+          <!-- GW170817 Standard Siren -->
+          <section>
+            <h3>GW170817: The First Standard Siren</h3>
+
+            <div class="gw170817-grid">
+              <div class="gw170817-text">
+                <p>The first gravitational wave event with an electromagnetic counterpart, enabling a direct measurement of the Hubble constant.</p>
+                <div class="h0-measurement">
+                  <p class="measurement-label">Measured Hubble Constant:</p>
+                  <p class="measurement-value">$$H_{0}=70.0_{-8.0}^{+12.0}\mathrm{\ km\ s}^{-1}\mathrm{\ Mpc}^{-1}$$</p>
+                </div>
+              </div>
+
+              <div class="gw170817-image">
+                <img src="images/H0-inference.png" alt="Posterior distribution of H0 from GW170817"/>
+                <figcaption class="gw170817-figcaption">Credit: <a href="https://arxiv.org/abs/1710.05835">LIGO-Virgo Collaboration et al. 2017</a></figcaption>
+              </div>
+            </div>
+          </section>
+
+          <!-- GW170814 Dark Siren -->
+          <section>
+            <h3>GW170814: The First Dark Siren</h3>
+
+            <div class="gw170814-grid">
+              <div class="gw170814-text">
+                <p>The first gravitational wave event without an electromagnetic counterpart, demonstrating "dark siren" cosmology using statistical methods.</p>
+                <div class="h0-measurement">
+                  <p class="measurement-label">Measured Hubble Constant:</p>
+                  <p class="measurement-value">$$H_{0} = 75.2_{-32.4}^{+39.5}\mathrm{\ km\ s}^{-1}\mathrm{\ Mpc}^{-1}$$</p>
+                </div>
+                <p class="note-text">Large uncertainties due to statistical redshift estimation from ~77,000 possible host galaxies.</p>
+              </div>
+
+              <div class="gw170814-image">
+                <img src="images/GW170814_H0_posterior.png" alt="Posterior distribution of H0 from GW170814 dark siren"/>
+                <figcaption class="gw170814-figcaption">Credit: <a href="https://arxiv.org/abs/1901.01540">LIGO-Virgo Collaboration et al. 2019</a></figcaption>
+              </div>
+            </div>
+          </section>
+
+          <!-- GWTC-1 Result -->
+          <section>
+            <h3>GWTC-1: First and Second Observing Runs</h3>
+
+            <div class="gwtc1-grid">
+              <div class="gwtc1-text">
+                <p>The first gravitational wave transient catalog combining O1 and O2 data, demonstrating the power of statistical analyses with multiple events.</p>
+                <div class="h0-measurement">
+                  <p class="measurement-label">Combined Hubble Constant:</p>
+                  <p class="measurement-value">$$H_{0} = 68.7_{-7.8}^{+17.0}\mathrm{\ km\ s}^{-1}\mathrm{\ Mpc}^{-1}$$</p>
+                </div>
+                <p class="note-text">From 1 bright siren (GW170817) and 6 dark sirens using statistical redshift reconstruction.</p>
+              </div>
+
+              <div class="gwtc1-image">
+                <img src="images/gwtc1_H0.png" alt="Combined H0 posterior from GWTC-1 dark sirens"/>
+                <figcaption class="gwtc1-figcaption">Credit: <a href="https://arxiv.org/abs/1908.06060">LIGO-Virgo Collaboration 2021</a></figcaption>
+              </div>
+            </div>
+          </section>
+
+          <!-- GWTC-3 Results-->
+          <section>
+            <h3>GWTC-3: First, Second, and Third Observing Runs</h3>
+
+            <div class="gwtc3-grid">
+              <div class="gwtc3-text">
+                <p>Combining data from all three observing runs (O1+O2+O3).</p>
+                <div class="h0-measurements">
+                  <div class="h0-measurement">
+                    <p class="measurement-label">Joint Population Inference:</p>
+                    <p class="measurement-value">$$H_{0} = 68_{-8}^{+12}\mathrm{\ km\ s}^{-1}\mathrm{\ Mpc}^{-1}$$</p>
+                  </div>
+                  <div class="h0-measurement">
+                    <p class="measurement-label">Galaxy Catalog Method:</p>
+                    <p class="measurement-value">$$H_{0} = 68_{-6}^{+8}\mathrm{\ km\ s}^{-1}\mathrm{\ Mpc}^{-1}$$</p>
+                  </div>
+                </div>
+                <p class="note-text">From 1 bright siren (GW170817) and 46 dark sirens using hierarchical Bayesian inference.</p>
+              </div>
+
+              <div class="gwtc3-image">
+                <img src="images/gwtc3_H0.png" alt="Combined H0 posterior from GWTC-3"/>
+                <figcaption class="gwtc3-figcaption">Credit: <a href="https://arxiv.org/abs/2111.03604">LIGO-Virgo-KAGRA Collaboration 2021</a></figcaption>
+              </div>
+            </div>
+          </section>
         </section>
 
-        <!-- Themes Section -->
         <section>
-          <h2>Available Themes</h2>
-          <p>Switch between different themes by changing the CSS link:</p>
-          <div
-            style="
-              display: grid;
-              grid-template-columns: repeat(3, 1fr);
-              gap: 1rem;
-              font-size: 0.8em;
-            "
-          >
-            <div>• black (current)</div>
-            <div>• white</div>
-            <div>• league</div>
-            <div>• beige</div>
-            <div>• sky</div>
-            <div>• night</div>
-            <div>• serif</div>
-            <div>• simple</div>
-            <div>• solarized</div>
-          </div>
-          <p>
-            <small
-              >Edit the theme link in index.html to change appearance</small
-            >
-          </p>
+          <section>
+            <h2>Recent O4a Updates & 10-Year Summary</h2>            
+          </section>
+
+          <!-- GWTC-4 Result -->
+          <section>
+            <h3>GWTC-4.0: First, Second, Third, First Half of Fourth Observing Runs</h3>
+
+            <div class="gwtc4-grid">
+              <div class="gwtc4-text">
+                <p>Latest results combining data from O1 through the first half of O4.</p>
+                <div class="h0-measurement">
+                  <p class="measurement-label">Measured Hubble Constant:</p>
+                  <p class="measurement-value">$$H_{0} = 76.6_{-9.5}^{+13.0}\mathrm{\ km\ s}^{-1}\mathrm{\ Mpc}^{-1}$$</p>
+                  <p class="measurement-value-90">$$H_{0} = 76.6_{-14.0}^{+25.2}\mathrm{\ km\ s}^{-1}\mathrm{\ Mpc}^{-1}\ (90\%)$$</p>
+                </div>
+                <p class="note-text"><strong>Key advancement:</strong> First catalog enabling joint population and galaxy catalog inference for precise cosmological constraints.</p>
+                <p class="note-text">68.3% credible interval from 1 bright siren (GW170817) and 140 dark sirens using hierarchical Bayesian inference.</p>
+              </div>
+
+              <div class="gwtc4-image">
+                <img src="images/gwtc4.0_H0.png" alt="Combined H0 posterior from GWTC-4.0"/>
+                <figcaption class="gwtc4-figcaption">Credit: <a href="https://arxiv.org/abs/2509.04348">LIGO-Virgo-KAGRA Collaboration</a></figcaption>
+              </div>
+            </div>
+          </section>
+
+          <!-- Summary of the 10-Year -->
+          <section>
+            <h3>10-Year Summary of LVK Hubble Constant Measurements</h3>
+
+            <div class="ten-year-summary-grid">
+              <div class="ten-year-summary-text">
+                <p>Progression of gravitational wave cosmology over a decade of observations.</p>
+                <ul>
+                  <li>From single events to statistical catalogs</li>
+                  <li>Refined methodologies and larger datasets</li>
+                  <li>Independent constraints on cosmic expansion</li>
+                </ul>
+              </div>
+
+              <div class="ten-year-summary-image">
+                <img src="images/comparison_H0.png" alt="Summary of H0 measurements from LVK over 10 years"/>
+                <figcaption class="ten-year-summary-figcaption">Credit: <a href="https://arxiv.org/abs/2509.04348">LIGO-Virgo-KAGRA Collaboration 2025</a></figcaption>
+              </div>
+            </div>
+
+            <aside class="notes">
+              GW170817:
+              <ul>
+                <li>an enlarged H0 prior</li>
+                <li>a different injection set to estimate the GW detection probability</li>
+              </ul>
+            </aside>
+          </section>          
         </section>
 
-        <!-- Getting Started -->
         <section>
-          <h2>Getting Started</h2>
-          <ol>
-            <li>Clone or use this template repository</li>
-            <li>Run <code>npm install</code> to install dependencies</li>
-            <li>Start development server with <code>npm start</code></li>
-            <li>Edit <code>index.html</code> to create your presentation</li>
-            <li>Customize styles in <code>css/custom.css</code></li>
-          </ol>
-          <p><small>Check the README for detailed instructions</small></p>
+          <section>
+            <h2>Future Horizons</h2>            
+          </section>
+
+          <section>
+            <h3>Next-Generation Detectors</h3>
+
+            <div class="next-gen-grid">
+              <div class="next-gen-text">
+                <p>Forecast of Hubble constant precision with next-generation detectors.</p>
+                <ul>
+                  <li>Einstein Telescope (ET) and Cosmic Explorer (CE)</li>
+                  <li>10 years of observation with dramatically improved sensitivity</li>
+                  <li>Sub-percent precision on $H_{0}$ measurements</li>
+                </ul>
+                <p class="note-text">GW standard sirens will become competitive with electromagnetic probes.</p>
+              </div>
+
+              <div class="next-gen-image">
+                <img src="images/next_gen_forecast.png" alt="Forecast of H0 precision with next-generation detectors"/>
+                <figcaption class="next-gen-figcaption">Credit: <a href="https://arxiv.org/abs/2503.12263">ET Collaboration 2025</a></figcaption>
+              </div>
+            </div>
+          </section>
+
+          <section>
+            <h3>Impressive Results Expected After One Year of Observation</h3>
+
+            <div class="next-gen-times-grid">
+              <div class="next-gen-times-image">
+                <img src="images/next_gen_forecast_diff_times.png" alt="Forecast of H0 precision at different observation times"/>
+                <figcaption class="next-gen-times-figcaption">Credit: <a href="https://arxiv.org/abs/2504.10482">Pedrotti et al. 2025</a></figcaption>
+              </div>
+            </div>
+          </section>
+
+          <section>But...</section>
+
+          <!-- GWTC-3 Results-->
+          <section>
+            <h3>GWTC-3: First, Second, and Third Observing Runs</h3>
+
+            <div class="gwtc3-grid">
+              <div class="gwtc3-text">
+                <p>Combining data from all three observing runs (O1+O2+O3).</p>
+                <div class="h0-measurements">
+                  <div class="h0-measurement">
+                    <p class="measurement-label">Joint Population Inference:</p>
+                    <p class="measurement-value">$$H_{0} = 68_{-8}^{+12}\mathrm{\ km\ s}^{-1}\mathrm{\ Mpc}^{-1}$$</p>
+                  </div>
+                  <div class="h0-measurement">
+                    <p class="measurement-label">Galaxy Catalog Method:</p>
+                    <p class="measurement-value">$$H_{0} = 68_{-6}^{+8}\mathrm{\ km\ s}^{-1}\mathrm{\ Mpc}^{-1}$$</p>
+                  </div>
+                </div>
+                <p class="note-text">From 1 bright siren (GW170817) and 46 dark sirens using hierarchical Bayesian inference.</p>
+              </div>
+
+              <div class="gwtc3-image">
+                <img src="images/gwtc3_H0.png" alt="Combined H0 posterior from GWTC-3"/>
+                <figcaption class="gwtc3-figcaption">Credit: <a href="https://arxiv.org/abs/2111.03604">LIGO-Virgo-KAGRA Collaboration 2021</a></figcaption>
+              </div>
+            </div>
+          </section>
+
+          <!-- GWTC-4 Result -->
+          <section>
+            <h3>GWTC-4.0: First, Second, Third, First Half of Fourth Observing Runs</h3>
+
+            <div class="gwtc4-grid">
+              <div class="gwtc4-text">
+                <p>Latest results combining data from O1 through the first half of O4.</p>
+                <div class="h0-measurement">
+                  <p class="measurement-label">Measured Hubble Constant:</p>
+                  <p class="measurement-value">$$H_{0} = 76.6_{-9.5}^{+13.0}\mathrm{\ km\ s}^{-1}\mathrm{\ Mpc}^{-1}$$</p>
+                  <p class="measurement-value-90">$$H_{0} = 76.6_{-14.0}^{+25.2}\mathrm{\ km\ s}^{-1}\mathrm{\ Mpc}^{-1}\ (90\%)$$</p>
+                </div>
+                <p class="note-text"><strong>Key advancement:</strong> First catalog enabling joint population and galaxy catalog inference for precise cosmological constraints.</p>
+                <p class="note-text">68.3% credible interval from 1 bright siren (GW170817) and 140 dark sirens using hierarchical Bayesian inference.</p>
+              </div>
+
+              <div class="gwtc4-image">
+                <img src="images/gwtc4.0_H0.png" alt="Combined H0 posterior from GWTC-4.0"/>
+                <figcaption class="gwtc4-figcaption">Credit: <a href="https://arxiv.org/abs/2509.04348">LIGO-Virgo-KAGRA Collaboration</a></figcaption>
+              </div>
+            </div>
+          </section>
+
+          <section>
+            <h3>Why is it so difficult to extract physics?</h3>
+            <div class="aligned-eqn" style="font-size:0.9em;">
+            $
+              \begin{aligned}
+                &p(\boldsymbol{\Lambda}, \boldsymbol{\Lambda}_{c} | \{d_{i}\},  N_{\mathrm{det}}) \propto \pi(\boldsymbol{\Lambda}, \boldsymbol{\Lambda}_{c}) \\
+                &\quad \times\xi(\boldsymbol{\Lambda}, \boldsymbol{\Lambda}_{c})^{-N_{\mathrm{det}}} \prod_{i=1}^{N_{\mathrm{det}}}\int \mathrm{d}\boldsymbol{\theta}_{i}^{\mathrm{det}}
+                \frac{p(\boldsymbol{\theta}_{i}^{\mathrm{det}} | d_{i})}{\pi_{\mathrm{PE}}(\boldsymbol{\theta}_{i}^{\mathrm{det}})} \\
+                &\quad\times
+                \left[
+                  \left|
+                    \frac{\mathrm{d}\boldsymbol{\theta}_{i}^{\mathrm{det}}(\boldsymbol{\theta}_{i},\boldsymbol{\Lambda}_{c})}{\mathrm{d}\boldsymbol{\theta}_{i}}
+                  \right|^{-1}
+                  p_{\mathrm{pop}}(\boldsymbol{\theta}_{i} | \boldsymbol{\Lambda})
+                \right]_{\boldsymbol{\theta}_{i}=\boldsymbol{\theta}_{i}^{\mathrm{det}}(\boldsymbol{\theta}_{i},\boldsymbol{\Lambda}_{c})}
+              \end{aligned}
+            $
+            </div>
+          </section>
+
+          <section>
+            <h3>Orders of Magnitudes More Events</h3>
+
+            <div class="event-rate-grid">
+              <div class="event-rate-image">
+                <img src="images/event_rate_forecast.png" alt="Forecast of gravitational wave event rates"/>
+                <figcaption class="event-rate-figcaption">Credit: <a href="https://arxiv.org/abs/2402.03120">Chen et al. 2024</a></figcaption>
+              </div>
+
+              <div class="event-rate-text">
+                <p>We need more powerful hardware and software to keep up with the data!</p>
+              </div>
+            </div>
+          </section>
         </section>
 
         <!-- Thank You -->
-        <section
-          data-background-gradient="linear-gradient(to bottom, #134E5E, #71B280)"
-        >
+        <section>
           <h1>Thank You!</h1>
           <h3>Questions?</h3>
           <p>
             <small>
-              <a href="https://github.com/isaac-cf-wong/presentation-template"
-                >GitHub Repository</a
-              >
-              |
-              <a href="https://revealjs.com/">Reveal.js Documentation</a>
+              <a href="https://github.com/isaac-cf-wong/20251106-talk-lvk-cosmology">GitHub Repository</a>
             </small>
           </p>
           <aside class="notes">
@@ -240,11 +634,34 @@ function createPresentation() {
             questions. Remember to provide links to resources for follow-up.
           </aside>
         </section>
+
+        <section>
+          <section>
+            <h2>Backup Slides</h2>
+          </section>
+
+          <section>
+            <h2>Sky Localization in O4a</h2>
+
+            <div class="sky-localization-grid">
+              <div class="sky-localization-image">
+                <img src="images/o4a_sky_localization.png" alt="Sky localization of gravitational wave events in O4a"/>
+                <figcaption class="sky-localization-figcaption">Credit: <a href="https://arxiv.org/abs/2509.04348">LIGO-Virgo-KAGRA Collaboration 2025</a></figcaption>
+              </div>
+
+              <div class="sky-localization-text">
+                <p>Virgo detector was offline during O4a.</p>
+              </div>
+            </div>
+          </section>
+        </section>        
       </div>
     </div>
 
     <!-- Reveal.js JavaScript (main script loads synchronously) -->
     <script src="node_modules/reveal.js/dist/reveal.js"></script>
+    <!-- Anime.js for sophisticated SVG animations -->
+    <script src="node_modules/animejs/dist/bundles/anime.umd.min.js" defer></script>
     <!-- Reveal.js plugins (deferred for better performance) -->
     <script src="node_modules/reveal.js/plugin/notes/notes.js" defer></script>
     <script
@@ -261,6 +678,12 @@ function createPresentation() {
 
     <!-- Custom JavaScript -->
     <script src="js/custom.js" defer></script>
+    <!-- Gravitational Wave Animation (anime.js) -->
+    <script src="js/gw-animation.js" defer></script>
+    <!-- Expansion animation -->
+    <script src="js/expansion-animation.js" defer></script>
+    <!-- Standard Sirens visualization -->
+    <script src="js/standard-sirens-animation.js" defer></script>
 
     <script>
       // Initialize Reveal.js when plugins are ready

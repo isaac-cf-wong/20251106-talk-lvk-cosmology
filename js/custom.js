@@ -19,6 +19,39 @@ function initializeCustomFeatures() {
   // Initialize any custom interactions
   initializeInteractions();
 
+  // Setup fragment handlers
+  Reveal.addEventListener("fragmentshown", function (event) {
+    const frag = event.fragment;
+    if (!frag) return;
+
+    // If this fragment is the final agenda item, glow the parent list
+    const parentList = frag.closest && frag.closest(".agenda-list");
+    if (parentList && frag.dataset && frag.dataset.final === "true") {
+      parentList.classList.add("glow");
+    }
+
+    // If the fragment references an icon (data-icon), pop that icon in
+    if (frag.dataset && frag.dataset.icon) {
+      const iconEl = document.getElementById(frag.dataset.icon);
+      if (iconEl) iconEl.classList.add("pop-in");
+    }
+  });
+
+  Reveal.addEventListener("fragmenthidden", function (event) {
+    const frag = event.fragment;
+    if (!frag) return;
+
+    const parentList = frag.closest && frag.closest(".agenda-list");
+    if (parentList && frag.dataset && frag.dataset.final === "true") {
+      parentList.classList.remove("glow");
+    }
+
+    if (frag.dataset && frag.dataset.icon) {
+      const iconEl = document.getElementById(frag.dataset.icon);
+      if (iconEl) iconEl.classList.remove("pop-in");
+    }
+  });
+
   // Setup analytics (if needed)
   // setupAnalytics();
 }
@@ -129,6 +162,36 @@ function handleSlideChange(event) {
   // Example: Trigger animations based on slide content
   if (currentSlide.hasAttribute("data-background-gradient")) {
     console.log("🌈 Gradient background slide detected");
+  }
+
+  // --- Big Puzzles slide: ensure icons are visible if fragments were removed ---
+  // Clear any previous pop-in icons when changing slides
+  document.querySelectorAll('.big-puzzles .icon-svg.pop-in').forEach(el => el.classList.remove('pop-in'));
+
+  const bigPuzzlesList = currentSlide.querySelector('.big-puzzles-list');
+  if (bigPuzzlesList) {
+    // For each list item: if it is not a fragment (user removed fragments), show icon immediately.
+    const items = bigPuzzlesList.querySelectorAll('li');
+    items.forEach(li => {
+      // find icon element inside li (either by data-icon or by .icon-svg child)
+      let iconEl = null;
+      if (li.dataset && li.dataset.icon) {
+        iconEl = document.getElementById(li.dataset.icon);
+      }
+      if (!iconEl) {
+        iconEl = li.querySelector('.icon-svg');
+      }
+
+      if (iconEl) {
+        if (!li.classList.contains('fragment')) {
+          // No fragments: user expects icons visible without clicks
+          iconEl.classList.add('pop-in');
+        } else {
+          // If fragments are present, ensure icon is hidden until fragmentshown event fires
+          iconEl.classList.remove('pop-in');
+        }
+      }
+    });
   }
 }
 

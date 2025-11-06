@@ -21,7 +21,8 @@
     "node": ">=14.14.0"
   },
   "dependencies": {
-    "reveal.js": "^5.2.1"
+    "reveal.js": "^5.2.1",
+    "animejs": "^4.2.2"
   },
   "devDependencies": {
     "http-server": "^14.1.1",
